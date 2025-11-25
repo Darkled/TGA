@@ -1,0 +1,81 @@
+{//;Logchannels.}
+{set;statuschannel;858803929637715978}
+{set;logchannel;771860588392480788}
+
+{//;Embed to be edited. Must be edited manually after running option 0.}
+{set;~embedid;1442677475585953823}
+
+{//;Check to see whether the user has role perms.}
+{set;~admin;572153374875844616}
+
+{if;==;{userhasrole;{get;~admin}};false;
+  {set;~msg01;{send;{channelid};⚠️ **Error!** | {usermention}{newline}You need to have the Admin role to run this command!}}{timer;{delete;{get;~msg01}};5s}{delete}{return}
+}
+
+{//;Check if arguments are correct.}
+{if;==;{userhasrole;{get;~admin}};true;
+    {if;{args};==;0;
+        {void;{send;{get;statuschannel};{embedbuild;title:Defense Readiness Condition;description:**Current level:** DEFCON 5.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.;color:#77DD77}}}
+
+        {set;~msg00;{send;{channelid};Embed built and set to level 5.}}{timer;{delete;{get;~msg00}};5s}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 5.}}{delete}{return}
+    }
+    {if;{args};==;1;
+        {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 1.{newline}{newline}**Situation:** Critical emergency.{newline}{newline}**Response:** Full lockdown. Escalate externally if needed.}}
+        {set;~embeddata;{jset;{get;~embeddata};color;#FF6961}}
+        {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 1. Security lockdown active.}}{delete}{return}
+    }
+    {if;{args};==;2;
+        {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 2.{newline}{newline}**Situation:** Major attack.{newline}{newline}**Response:** Lock down server. Disable invites. All staff must be online and actively monitoring.}}
+        {set;~embeddata;{jset;{get;~embeddata};color;#FFB347}}
+        {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 2.}}{delete}{return}
+    }
+    {if;{args};==;3;
+        {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 3.{newline}{newline}**Situation:** Active threat.{newline}{newline}**Response:** Pause invites/DMs if needed. Multiple staff and admins actively monitoring.}}
+        {set;~embeddata;{jset;{get;~embeddata};color;#FDFD96}}
+        {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 3.}}{delete}{return}
+    }
+    {if;{args};==;4;
+        {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 4.{newline}{newline}**Situation:** Low-level threat or disruption.{newline}{newline}**Response:** At least one staff actively monitoring. Others remain on standby and check in periodically.}}
+        {set;~embeddata;{jset;{get;~embeddata};color;#AEC6CF}}
+        {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 4.}}{delete}{return}
+    }
+    {if;{args};==;5;
+        {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 4.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.}}
+        {set;~embeddata;{jset;{get;~embeddata};color;#77DD77}}
+        {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
+
+        {void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 5.}}{delete}{return}
+    }
+}
+
+{set;statuschannel;858803929637715978}{set;logchannel;771860588392480788}{set;~embedid;1442677475585953823}{set;~admin;572153374875844616}
+{if;==;{userhasrole;{get;~admin}};false;{set;~msg01;{send;{channelid};⚠️ **Error!** | {usermention}{newline}You need the Admin role!}}{timer;{delete;{get;~msg01}};5s}{delete}{return}}
+{if;==;{userhasrole;{get;~admin}};true;
+{if;{args};==;0;{void;{send;{get;statuschannel};{embedbuild;title:Defense Readiness Condition;description:**Current level:** DEFCON 5.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.;color:#77DD77}}}{set;~msg00;{send;{channelid};Embed created and set to DEFCON 5.}}{timer;{delete;{get;~msg00}};5s}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 5.}}{delete}{return}
+}
+{if;{args};==;1;{set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}{set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 1.{newline}{newline}**Situation:** Critical emergency.{newline}{newline}**Response:** Full lockdown. Escalate externally if needed.}}{set;~embeddata;{jset;{get;~embeddata};color;#FF6961}}{edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 1. Security lockdown active.}}{delete}{return}
+}
+{if;{args};==;2;{set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}{set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 2.{newline}{newline}**Situation:** Major threat.{newline}{newline}**Response:** Lock down server. Disable invites. All staff must be online and actively monitoring.}}{set;~embeddata;{jset;{get;~embeddata};color;#FFB347}}{edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 2.}}{delete}{return}
+}
+{if;{args};==;3;{set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}{set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 3.{newline}{newline}**Situation:** Active threat.{newline}{newline}**Response:** Pause invites/DMs if needed. Multiple staff and admins actively monitoring.}}{set;~embeddata;{jset;{get;~embeddata};color;#FDFD96}}{edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 3.}}{delete}{return}
+}
+{if;{args};==;4;{set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}{set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 4.{newline}{newline}**Situation:** Low-level threat or disruption.{newline}{newline}**Response:** At least one staff actively monitoring. Others remain on standby and check in periodically.}}{set;~embeddata;{jset;{get;~embeddata};color;#AEC6CF}}{edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 4.}}{delete}{return}
+}
+{if;{args};==;5;{set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}{set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 5.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.}}{set;~embeddata;{jset;{get;~embeddata};color;#77DD77}}{edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}{void;{send;{get;logchannel};⚠️ **Attention!** | We are now at DEFCON 5.}}{delete}{return}
+}
+}
