@@ -55,7 +55,7 @@
     }
     {if;{args};==;5;
         {set;~embeddata;{jget;{messageembeds;{get;statuschannel};{get;~embedid}};0}}
-        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 4.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.}}
+        {set;~embeddata;{jset;{get;~embeddata};description;**Current level:** DEFCON 5.{newline}{newline}**Situation:** Normal operations, no threats.{newline}{newline}**Response:** Routine moderation and engagement.}}
         {set;~embeddata;{jset;{get;~embeddata};color;#77DD77}}
         {edit;{get;statuschannel};{get;~embedid};;{get;~embeddata}}
 
